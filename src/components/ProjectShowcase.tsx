@@ -9,6 +9,7 @@ interface RealProject {
   year: string;
   category: string;
   url: string;
+  repositoryUrl?: string;
   displayUrl: string;
   badge: string;
   accentGradient: string;
@@ -23,13 +24,17 @@ const projects: RealProject[] = [
     year: "2026",
     category: "Student Marketplace",
     url: "https://tradex-campus.onrender.com",
+    repositoryUrl: "https://github.com/MrDevEm/tradeX_campus-marketplace",
     displayUrl: "tradex-campus.onrender.com",
     badge: "Deployed on Render",
     accentGradient: "from-emerald-950/70 via-stone-900 to-black",
     thumbnail: "/projects/tradex-campus.webp",
-    tags: ["TypeScript", "Vite", "Node.js", "Express", "Prisma", "Neon PostgreSQL"],
+    tags: [
+      "TypeScript", "Vite", "Node.js", "Express", "WebSockets", "Prisma",
+      "Neon PostgreSQL", "Zod", "Vitest", "Playwright",
+    ],
     highlights: [
-      "Built a campus marketplace where students can sell used textbooks, swap electronics, and give away dorm essentials.",
+      "Our team of three built tradeX so students can sell used textbooks, swap electronics, and give away dorm essentials.",
       "Connected each listing to a buyer–seller chat so students can agree on a public campus meetup spot.",
       "Added email verification and a student ID review workflow for approving sellers before they can post listings.",
     ],
@@ -246,6 +251,17 @@ export default function ProjectShowcase() {
                     <p className="font-mono text-xs text-accent-soft mt-0.5">
                       {project.displayUrl} • {project.year}
                     </p>
+                    {project.repositoryUrl && (
+                      <a
+                        href={project.repositoryUrl}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`View ${project.title} on GitHub`}
+                        className="mt-2 inline-flex items-center gap-1 font-mono text-xs text-accent-soft hover:underline"
+                      >
+                        View on GitHub <ArrowUpRight size={13} />
+                      </a>
+                    )}
                   </div>
                 </div>
 
