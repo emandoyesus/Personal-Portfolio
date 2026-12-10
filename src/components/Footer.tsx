@@ -174,7 +174,7 @@ export default function Footer() {
               <div className="flex flex-col sm:flex-row md:flex-col gap-3">
                 <a
                   href="/cv.pdf"
-                  download="Emandoyesus_CV.pdf"
+                  download="cv.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl border border-accent/40 hover:border-accent bg-card hover:bg-wash text-accent-soft font-sans font-medium text-xs tracking-tight shadow-[0_0_15px_-3px_var(--shadow-accent)] hover:shadow-[0_0_20px_-2px_var(--shadow-accent-strong)] transition-all w-full select-none cursor-pointer"
