@@ -21,7 +21,7 @@ interface RealProject {
 const featuredProjectLimit = 4;
 const projects: RealProject[] = [
   {
-    title: "tradeX Campus Marketplace",
+    title: "TradeX Campus",
     year: "2026",
     category: "Student Marketplace",
     url: "https://tradex-campus.onrender.com",
@@ -35,7 +35,7 @@ const projects: RealProject[] = [
       "Neon PostgreSQL", "Zod", "Vitest", "Playwright",
     ],
     highlights: [
-      "Our team of three built tradeX so students can sell used textbooks, swap electronics, and give away dorm essentials.",
+      "Our team of three built TradeX Campus so students can sell used textbooks, swap electronics, and give away dorm essentials.",
       "Connected each listing to a buyer–seller chat so students can agree on a public campus meetup spot.",
       "Added email verification and a student ID review workflow for approving sellers before they can post listings.",
     ],
