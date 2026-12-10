@@ -9,6 +9,7 @@ interface RealProject {
   year: string;
   category: string;
   url: string;
+  linkLabel?: string;
   repositoryUrl?: string;
   displayUrl: string;
   badge: string;
@@ -114,6 +115,22 @@ const projects: RealProject[] = [
       "Deployed with high-availability CDN on Vercel with responsive mobile and desktop viewing experiences.",
     ],
   },
+  {
+    title: "Gebeya",
+    year: "2026",
+    category: "Mobile Shopping App",
+    url: "https://github.com/emandoyesus/Gebeya2",
+    linkLabel: "View on GitHub",
+    displayUrl: "github.com/emandoyesus/Gebeya2",
+    badge: "Mobile Shopping App",
+    accentGradient: "from-emerald-950/70 via-stone-900 to-black",
+    thumbnail: "/projects/gebeya.webp",
+    tags: ["Flutter", "Dart", "Material 3", "Provider", "SharedPreferences"],
+    highlights: [
+      "Shoppers can search in Amharic or English for Ethiopian coffee, traditional clothing, electronics, and home goods.",
+      "The cart saves items between visits and shows discounts, delivery fees, and taxes in Ethiopian birr before checkout.",
+    ],
+  },
 ];
 
 export default function ProjectShowcase() {
@@ -195,7 +212,7 @@ export default function ProjectShowcase() {
                   href={project.url}
                   target="_blank"
                   rel="noreferrer"
-                  aria-label={`Open ${project.title} live website`}
+                  aria-label={`${project.title} — ${project.linkLabel ?? "Preview Live"}`}
                   className="group/thumb block relative w-full aspect-[16/9.5] overflow-hidden border border-hairline bg-ink mb-6 rounded shadow-2xl"
                 >
                   {/* Browser Chrome Title Bar */}
@@ -220,7 +237,7 @@ export default function ProjectShowcase() {
                   <div className="relative w-full h-[calc(100%-37px)] overflow-hidden bg-black">
                     <img
                       src={project.thumbnail}
-                      alt={`${project.title} live website preview`}
+                      alt={`${project.title} preview`}
                       className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/card:scale-[1.03] group-hover/thumb:scale-[1.03]"
                       loading="lazy"
                     />
@@ -228,7 +245,7 @@ export default function ProjectShowcase() {
                     {/* Floating Visit badge pill */}
                     <div className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1.5 bg-ink/90 border border-hairline text-chalk text-xs font-mono backdrop-blur-md shadow-lg transition-all duration-300 group-hover/card:border-accent group-hover/card:text-accent-soft">
                       <Eye size={12} className="text-accent-soft" />
-                      <span>Preview Live</span>
+                      <span>{project.linkLabel ?? "Preview Live"}</span>
                       <ArrowUpRight size={13} className="text-accent-soft ml-0.5 group-hover/card:translate-x-0.5 group-hover/card:-translate-y-0.5 transition-transform" />
                     </div>
 
