@@ -18,6 +18,7 @@ interface RealProject {
   highlights: string[];
 }
 
+const featuredProjectLimit = 4;
 const projects: RealProject[] = [
   {
     title: "tradeX Campus Marketplace",
@@ -118,12 +119,14 @@ const projects: RealProject[] = [
 export default function ProjectShowcase() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const [activeProject, setActiveProject] = useState(0);
+  const [showAllProjects, setShowAllProjects] = useState(false);
+  const visibleProjects = showAllProjects ? projects : projects.slice(0, featuredProjectLimit);
 
   const handleScroll = () => {
     if (!scrollRef.current) return;
     const { scrollLeft, clientWidth } = scrollRef.current;
     const index = Math.round(scrollLeft / (clientWidth * 0.85));
-    setActiveProject(Math.min(Math.max(0, index), projects.length - 1));
+    setActiveProject(Math.min(Math.max(0, index), visibleProjects.length - 1));
   };
 
   const scrollToProject = (index: number) => {
@@ -172,7 +175,7 @@ export default function ProjectShowcase() {
           id="projects-cards-container"
           className="flex flex-row overflow-x-auto lg:overflow-visible lg:grid lg:grid-cols-2 gap-6 lg:gap-8 items-stretch -mx-6 px-6 sm:-mx-10 sm:px-10 lg:mx-0 lg:px-0 pt-2.5 pb-6 lg:pt-1 lg:pb-0 snap-x snap-mandatory scroll-smooth [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden after:content-[''] after:shrink-0 after:w-6 sm:after:w-10 lg:after:hidden"
         >
-          {projects.map((project, index) => (
+          {visibleProjects.map((project, index) => (
             <motion.div
               key={project.title}
               initial={{ opacity: 0, y: 30 }}
@@ -298,7 +301,7 @@ export default function ProjectShowcase() {
 
         {/* Mobile Swipe Indicators & Dots (hidden on lg screens) */}
         <div className="flex lg:hidden items-center justify-center gap-2 pt-5 select-none" aria-label="Projects pagination">
-          {projects.map((proj, idx) => (
+          {visibleProjects.map((proj, idx) => (
             <button
               key={`proj-dot-${proj.title}`}
               type="button"
@@ -312,6 +315,18 @@ export default function ProjectShowcase() {
             />
           ))}
         </div>
+        {visibleProjects.length < projects.length && (
+          <div className="mt-8 flex justify-center">
+            <button
+              type="button"
+              aria-controls="projects-cards-container"
+              onClick={() => setShowAllProjects(true)}
+              className="rounded border border-hairline px-5 py-2.5 font-sans text-sm text-chalk transition-colors hover:border-accent hover:text-accent-soft"
+            >
+              See all projects
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );
