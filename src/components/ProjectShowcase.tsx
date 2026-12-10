@@ -15,6 +15,7 @@ interface RealProject {
   badge: string;
   accentGradient: string;
   thumbnail: string;
+  frame?: "browser" | "phone";
   tags: string[];
   highlights: string[];
 }
@@ -125,6 +126,7 @@ const projects: RealProject[] = [
     badge: "Mobile Shopping App",
     accentGradient: "from-emerald-950/70 via-stone-900 to-black",
     thumbnail: "/projects/gebeya.webp",
+    frame: "phone",
     tags: ["Flutter", "Dart", "Material 3", "Provider", "SharedPreferences"],
     highlights: [
       "Shoppers can search in Amharic or English for Ethiopian coffee, traditional clothing, electronics, and home goods.",
@@ -215,30 +217,42 @@ export default function ProjectShowcase() {
                   aria-label={`${project.title} — ${project.linkLabel ?? "Preview Live"}`}
                   className="group/thumb block relative w-full aspect-[16/9.5] overflow-hidden border border-hairline bg-ink mb-6 rounded shadow-2xl"
                 >
-                  {/* Browser Chrome Title Bar */}
-                  <div className="flex items-center justify-between px-3.5 py-2.5 bg-surface/95 border-b border-hairline backdrop-blur-md z-20 relative select-none">
-                    <div className="flex items-center gap-1.5">
-                      <span className="size-2.5 rounded-full bg-red-500/80" />
-                      <span className="size-2.5 rounded-full bg-amber-500/80" />
-                      <span className="size-2.5 rounded-full bg-emerald-500/80" />
-                    </div>
+                  {/* Browser Chrome Title Bar (skipped for mobile phone showcases) */}
+                  {(project.frame ?? "browser") === "browser" && (
+                    <div className="flex items-center justify-between px-3.5 py-2.5 bg-surface/95 border-b border-hairline backdrop-blur-md z-20 relative select-none">
+                      <div className="flex items-center gap-1.5">
+                        <span className="size-2.5 rounded-full bg-red-500/80" />
+                        <span className="size-2.5 rounded-full bg-amber-500/80" />
+                        <span className="size-2.5 rounded-full bg-emerald-500/80" />
+                      </div>
 
-                    <div className="flex items-center gap-1.5 px-3 py-1 rounded bg-ink/70 border border-hairline text-[11px] font-mono text-chalk/90 max-w-[220px] sm:max-w-xs truncate">
-                      <Lock size={10} className="text-accent-soft shrink-0" />
-                      <span className="truncate">{project.displayUrl}</span>
-                    </div>
+                      <div className="flex items-center gap-1.5 px-3 py-1 rounded bg-ink/70 border border-hairline text-[11px] font-mono text-chalk/90 max-w-[220px] sm:max-w-xs truncate">
+                        <Lock size={10} className="text-accent-soft shrink-0" />
+                        <span className="truncate">{project.displayUrl}</span>
+                      </div>
 
-                    <span className="text-[10px] font-mono text-accent-soft uppercase tracking-wider hidden sm:inline-block">
-                      {project.year}
-                    </span>
-                  </div>
+                      <span className="text-[10px] font-mono text-accent-soft uppercase tracking-wider hidden sm:inline-block">
+                        {project.year}
+                      </span>
+                    </div>
+                  )}
 
                   {/* High Quality Rendered Thumbnail Image */}
-                  <div className="relative w-full h-[calc(100%-37px)] overflow-hidden bg-black">
+                  <div
+                    className={`relative w-full overflow-hidden bg-black ${
+                      (project.frame ?? "browser") === "browser"
+                        ? "h-[calc(100%-37px)]"
+                        : "h-full"
+                    }`}
+                  >
                     <img
                       src={project.thumbnail}
                       alt={`${project.title} preview`}
-                      className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover/card:scale-[1.03] group-hover/thumb:scale-[1.03]"
+                      className={`w-full h-full object-cover transition-transform duration-700 ease-out group-hover/card:scale-[1.03] group-hover/thumb:scale-[1.03] ${
+                        (project.frame ?? "browser") === "phone"
+                          ? "object-center"
+                          : "object-top"
+                      }`}
                       loading="lazy"
                     />
 
