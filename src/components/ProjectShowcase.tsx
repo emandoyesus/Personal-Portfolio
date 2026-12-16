@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useRef } from "react";
-import { ArrowUpRight, ExternalLink, CheckCircle2, Lock, Eye } from "lucide-react";
+import { ArrowUpRight, ExternalLink, CheckCircle2, Lock, Eye, ChevronDown } from "lucide-react";
 import { motion } from "framer-motion";
 
 interface RealProject {
@@ -162,7 +162,7 @@ export default function ProjectShowcase() {
   };
 
   return (
-    <section id="projects" className="relative z-10 py-24 sm:py-32 px-6 sm:px-10 overflow-hidden">
+    <section id="projects" className="relative z-10 pt-24 sm:pt-32 pb-12 lg:pb-16 px-6 sm:px-10 overflow-hidden">
       <div className="max-w-[1250px] mx-auto">
         {/* Section Heading */}
         <motion.div
@@ -346,15 +346,30 @@ export default function ProjectShowcase() {
             />
           ))}
         </div>
-        {visibleProjects.length < projects.length && (
-          <div className="mt-8 flex justify-center">
+        {projects.length > featuredProjectLimit && (
+          <div className="mt-12 lg:mt-16 flex justify-center">
             <button
               type="button"
               aria-controls="projects-cards-container"
-              onClick={() => setShowAllProjects(true)}
-              className="rounded border border-hairline px-5 py-2.5 font-sans text-sm text-chalk transition-colors hover:border-accent hover:text-accent-soft"
+              aria-expanded={showAllProjects}
+              onClick={() => {
+                setShowAllProjects((prev) => {
+                  const next = !prev;
+                  if (!next) {
+                    setActiveProject((curr) => Math.min(curr, featuredProjectLimit - 1));
+                  }
+                  return next;
+                });
+              }}
+              className="group inline-flex items-center gap-2.5 border border-hairline bg-card px-6 py-3 font-mono text-xs uppercase tracking-[0.2em] text-chalk transition-all duration-300 hover:border-accent/60 hover:text-accent-soft cursor-pointer"
             >
-              See all projects
+              <span>{showAllProjects ? "Show fewer projects" : "See all projects"}</span>
+              <ChevronDown
+                size={14}
+                className={`text-accent-soft transition-transform duration-300 ${
+                  showAllProjects ? "rotate-180" : "group-hover:translate-y-0.5"
+                }`}
+              />
             </button>
           </div>
         )}
